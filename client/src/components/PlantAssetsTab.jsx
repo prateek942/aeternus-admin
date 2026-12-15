@@ -11,6 +11,13 @@ import AddAssetModal from './AddAssetModal.jsx';
 const ASSET_LIMIT = 6;
 const ASSET_STATUSES = ['Operational', 'Under Maintenance', 'Faulty'];
 const ASSET_TYPES = ['Solar Panel', 'Inverter', 'Battery System', 'Monitoring Unit', 'Transformer'];
+const ASSET_IMAGES = {
+  'Solar Panel': '/images/assets/solar-panel.jpg',
+  Inverter: '/images/assets/inverter.jpg',
+  'Battery System': '/images/assets/battery.jpg',
+  'Monitoring Unit': '/images/assets/monitoring.jpg',
+  Transformer: '/images/assets/transformer.jpg',
+};
 
 export default function PlantAssetsTab({ plantId }) {
   const [assets, setAssets] = useState([]);
@@ -150,9 +157,9 @@ export default function PlantAssetsTab({ plantId }) {
               className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex flex-col justify-between"
             >
               <div>
-                {asset.image_url ? (
+                {asset.image_url || ASSET_IMAGES[asset.type] ? (
                   <img
-                    src={asset.image_url}
+                    src={asset.image_url || ASSET_IMAGES[asset.type]}
                     alt={asset.name}
                     className="w-full h-36 object-cover rounded-lg mb-4 bg-slate-100"
                   />

@@ -68,9 +68,9 @@ try {
       const res = await client.query(
         `INSERT INTO assets
           (plant_id, name, type, status, serial_no, location, installed_on, last_activity, image_url)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, NOW(), NULL)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, NOW(), $8)
          RETURNING id, name, status`,
-        [sunshinePlant.id, ...a]
+        [sunshinePlant.id, ...a, null]
       );
       assetRows.push(res.rows[0]);
     }
@@ -139,6 +139,19 @@ try {
     await client.query('COMMIT');
     console.log('Seeded 10 plants, 12 assets, 300 performance logs, maintenance logs, and alerts.');
   }
+
+  // Backfill default local images on seeded assets when image_url is missing
+  await client.query(
+    `UPDATE assets
+     SET image_url = CASE type
+       WHEN 'Solar Panel' THEN '/images/assets/solar-panel.jpg'
+       WHEN 'Inverter' THEN '/images/assets/inverter.jpg'
+       WHEN 'Battery System' THEN '/images/assets/battery.jpg'
+       WHEN 'Monitoring Unit' THEN '/images/assets/monitoring.jpg'
+       WHEN 'Transformer' THEN '/images/assets/transformer.jpg'
+     END
+     WHERE image_url IS NULL`
+  );
 
   // Always ensure the admin and viewer accounts exist with bcrypt password hashes
   const defaultUsers = [
