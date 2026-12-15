@@ -1,0 +1,9 @@
+// Postgres connection pool using DATABASE_URL from .env
+import 'dotenv/config';
+import pg from 'pg';
+
+const pool = new pg.Pool({
+  connectionString: process.env.DATABASE_URL,
+});
+
+export default pool;
