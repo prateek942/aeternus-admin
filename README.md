@@ -4,7 +4,7 @@ A full-stack solar fleet monitoring and administration dashboard for managing so
 
 🚀 Live Demo
 
-View Live Application
+[View Live Application](https://client-green-ten-42.vercel.app/)
 
 ## Test Login Credentials
 
