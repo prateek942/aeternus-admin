@@ -2,10 +2,9 @@
 
 A full-stack solar fleet monitoring and administration dashboard for managing solar plants, site assets, performance analytics, maintenance logs, alerts, and live power output.
 
-## Live URL
+🚀 Live Demo
 
-- Frontend (Vercel): `https://your-app.vercel.app` *(update after deploying)*
-- Backend API (Render): `https://your-api.onrender.com` *(update after deploying)*
+View Live Application
 
 ## Test Login Credentials
 
